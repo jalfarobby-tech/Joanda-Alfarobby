@@ -212,6 +212,7 @@ section{padding-top:112px}
 @media(max-width:959px) and (min-width:700px) and (min-height:600px){.feature{padding:34px}.feature p{font-size:18px}.feature .btn{flex:none;padding:0 26px}.feature .fan{padding:0 4%}}
 @media(prefers-reduced-motion:reduce){.feature{transform:none}}
 .hero h1{font-size:clamp(54px,min(13vw,21vh),168px);font-size:clamp(54px,min(13vw,21svh),168px)}
+@media(max-width:699px){.hero h1{font-size:clamp(54px,min(18vw,19svh),96px)}}
 @media(max-height:720px){.hero p{margin-block:18px 20px}.hero .under{padding-bottom:12px}}
 
 /* workflow */
@@ -293,11 +294,18 @@ section{padding-top:112px}
 .certs{display:grid;gap:22px}
 .cert{display:flex;flex-direction:column;align-items:flex-start;background:rgba(255,255,255,.82);border:1px solid #fff;border-radius:28px;padding:10px 10px 22px;box-shadow:0 24px 50px -38px rgba(11,16,48,.5)}
 .cert .paper{width:100%;border:0;padding:7%;border-radius:20px;background:var(--c);display:block}
-.cert .paper img{width:100%;border-radius:6px;box-shadow:0 22px 34px -18px rgba(3,10,50,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cert .paper img{width:100%;aspect-ratio:1.4;object-fit:cover;object-position:top;display:block;border-radius:6px;box-shadow:0 22px 34px -18px rgba(3,10,50,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .cert .paper:hover img{transform:translateY(-6px) rotate(-1deg)}
 .cert h3{font-size:22px;margin:20px 12px 8px}
 .cert p{color:var(--soft);margin:0 12px 12px}
-.cert .more{margin-inline:12px}
+.cert .more{margin:auto 12px 0}
+.cert p{flex:0 0 auto}
+.cert h3{flex:0 0 auto}
+.cert .paper{flex:0 0 auto}
+.cert:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:8px;align-items:center;align-content:center}
+.cert:last-child:nth-child(odd) .paper{grid-row:1/span 3}
+.cert:last-child:nth-child(odd) h3{margin-top:0}
+.cert:last-child:nth-child(odd) .more{margin:6px 12px 0;justify-self:start}
 .certimg{width:100%;border:1px solid var(--line);border-radius:10px;margin:20px 0 26px}
 .materi{list-style:none;margin-top:10px}
 .materi li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -321,6 +329,8 @@ section{padding-top:112px}
  .cert h3{font-size:14.5px;line-height:1.25;margin:12px 8px 4px}
  .cert p{font-size:13px;margin:0 8px;line-height:1.35}
  .cert .more{display:none}
+ .cert:last-child:nth-child(odd){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .cert:last-child:nth-child(odd) h3{margin:0 8px 4px;font-size:15.5px}
  .about{gap:26px}
  .contact{margin-top:8px}
 }
