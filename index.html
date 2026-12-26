@@ -392,6 +392,34 @@ section{padding-top:112px}
 @media(hover:hover){.posters-row a:hover{transform:translateY(-8px)}}
 @media(min-width:700px){.posters-row{margin-inline:0;padding:6px 6px 26px;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:860px}.posters-row a{max-width:none}}
 @media(min-width:1000px){.posters{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:56px;align-items:center}.posters-txt h3{font-size:clamp(28px,3vw,38px)}.posters-txt p{font-size:18px}.posters-row{max-width:none;gap:32px}}
+
+/* keahlian phone: accordion */
+.acc,.sh{display:none}
+@media(max-width:899px){
+ .skills{display:none}
+ .acc{display:grid;gap:10px}
+ .acc-i{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 18px 40px -28px rgba(11,16,48,.5),inset 0 1px 0 rgba(255,255,255,.9);transition:background .25s}
+ .acc-i[open]{background:rgba(255,255,255,.8)}
+ .acc-i summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 18px 18px 20px;cursor:pointer;min-height:68px;-webkit-tap-highlight-color:transparent}
+ .acc-i summary::-webkit-details-marker{display:none}
+ .acc-i summary span{display:grid;gap:2px}
+ .acc-i summary b{font-size:19px;font-weight:700;letter-spacing:-.015em}
+ .acc-i summary small{font-size:14px;color:var(--soft)}
+ .acc-i summary i{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(47,63,230,.1);position:relative;transition:transform .3s,background .3s}
+ .acc-i summary i::before,.acc-i summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--blue);border-radius:2px;transform:translate(-50%,-50%);transition:transform .3s,background .3s}
+ .acc-i summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+ .acc-i[open] summary i{background:var(--blue);transform:rotate(180deg)}
+ .acc-i[open] summary i::before,.acc-i[open] summary i::after{background:#fff}
+ .acc-i[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+ .acc-i summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:22px}
+ .acc-b{padding:0 20px 8px;animation:accin .35s cubic-bezier(.2,.8,.2,1)}
+ .acc-b p{font-size:16.5px;margin:0 0 14px}
+ .acc-b .proof button{padding:15px 2px;min-height:52px}
+ @keyframes accin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+ .sh{display:block;font-size:20px;margin:34px 0 12px}
+ .stack{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.acc-b{animation:none}}
 </style>
 </head>
 <body>
@@ -443,8 +471,10 @@ section{padding-top:112px}
 </section>
 
 <section id="keahlian">
- <div class="head"><h2>Keahlian</h2><p>Pilih bidang untuk melihat penjelasan dan proyek terkait.</p></div>
+ <div class="head"><h2>Keahlian</h2><p>Bidang yang saya kerjakan, dengan proyek terkaitnya.</p></div>
  <div class="skills"><div class="tabs" role="tablist" aria-label="Bidang keahlian"><button type="button" role="tab" id="t0" aria-controls="a0" aria-selected="true" tabindex="0">Web Development</button><button type="button" role="tab" id="t1" aria-controls="a1" aria-selected="false" tabindex="-1">System Development</button><button type="button" role="tab" id="t2" aria-controls="a2" aria-selected="false" tabindex="-1">Application Development</button><button type="button" role="tab" id="t3" aria-controls="a3" aria-selected="false" tabindex="-1">Business Dashboard</button><button type="button" role="tab" id="t4" aria-controls="a4" aria-selected="false" tabindex="-1">Automation</button></div><div><div class="pane" role="tabpanel" id="a0" aria-labelledby="t0"><h3>Web Development</h3><p>Website company profile dan landing page yang responsif, cepat, dan ramah mesin pencari.</p><h4>Proyek terkait</h4><div class="proof"><button type="button" data-case="icabeee-website">Website Icabeee Team</button><button type="button" data-case="alfa-cipta">Website Alfa Cipta Persada</button><button type="button" data-case="kost-almadinah">Website Kost Al-Madinah</button><button type="button" data-case="jastipkuy">Link in Bio Jastip</button></div></div><div class="pane" role="tabpanel" id="a1" aria-labelledby="t1" hidden><h3>System Development</h3><p>Sistem untuk operasional: pengelolaan data, pengguna, hak akses, dan laporan.</p><h4>Proyek terkait</h4><div class="proof"><button type="button" data-case="icabeee-dashboard">Dashboard Tim Live</button><button type="button" data-case="icabeee-lamaran">Form Lamaran Online</button></div></div><div class="pane" role="tabpanel" id="a2" aria-labelledby="t2" hidden><h3>Application Development</h3><p>Aplikasi web dan PWA yang nyaman digunakan di ponsel maupun desktop.</p><h4>Proyek terkait</h4><div class="proof"><button type="button" data-case="jastip-manager">Jastip Manager</button><button type="button" data-case="kompak">KOMPAK</button><button type="button" data-case="invoice-generator">Invoice Generator</button></div></div><div class="pane" role="tabpanel" id="a3" aria-labelledby="t3" hidden><h3>Business Dashboard</h3><p>Tampilan visual untuk memantau kinerja tim dan data usaha.</p><h4>Proyek terkait</h4><div class="proof"><button type="button" data-case="icabeee-dashboard">Dashboard Tim Live</button></div></div><div class="pane" role="tabpanel" id="a4" aria-labelledby="t4" hidden><h3>Automation</h3><p>Pengisian data, rekap, dan pengiriman nota yang terhubung dengan Google Sheets atau WhatsApp.</p><h4>Proyek terkait</h4><div class="proof"><button type="button" data-case="icabeee-lamaran">Form Lamaran Online</button><button type="button" data-case="jastip-manager">Jastip Manager</button></div></div></div></div>
+ <div class="acc"><details class="acc-i" name="skill" open><summary><span><b>Web Development</b><small>4 proyek</small></span><i aria-hidden="true"></i></summary><div class="acc-b"><p>Website company profile dan landing page yang responsif, cepat, dan ramah mesin pencari.</p><div class="proof"><button type="button" data-case="icabeee-website">Website Icabeee Team</button><button type="button" data-case="alfa-cipta">Website Alfa Cipta Persada</button><button type="button" data-case="kost-almadinah">Website Kost Al-Madinah</button><button type="button" data-case="jastipkuy">Link in Bio Jastip</button></div></div></details><details class="acc-i" name="skill"><summary><span><b>System Development</b><small>2 proyek</small></span><i aria-hidden="true"></i></summary><div class="acc-b"><p>Sistem untuk operasional: pengelolaan data, pengguna, hak akses, dan laporan.</p><div class="proof"><button type="button" data-case="icabeee-dashboard">Dashboard Tim Live</button><button type="button" data-case="icabeee-lamaran">Form Lamaran Online</button></div></div></details><details class="acc-i" name="skill"><summary><span><b>Application Development</b><small>3 proyek</small></span><i aria-hidden="true"></i></summary><div class="acc-b"><p>Aplikasi web dan PWA yang nyaman digunakan di ponsel maupun desktop.</p><div class="proof"><button type="button" data-case="jastip-manager">Jastip Manager</button><button type="button" data-case="kompak">KOMPAK</button><button type="button" data-case="invoice-generator">Invoice Generator</button></div></div></details><details class="acc-i" name="skill"><summary><span><b>Business Dashboard</b><small>1 proyek</small></span><i aria-hidden="true"></i></summary><div class="acc-b"><p>Tampilan visual untuk memantau kinerja tim dan data usaha.</p><div class="proof"><button type="button" data-case="icabeee-dashboard">Dashboard Tim Live</button></div></div></details><details class="acc-i" name="skill"><summary><span><b>Automation</b><small>2 proyek</small></span><i aria-hidden="true"></i></summary><div class="acc-b"><p>Pengisian data, rekap, dan pengiriman nota yang terhubung dengan Google Sheets atau WhatsApp.</p><div class="proof"><button type="button" data-case="icabeee-lamaran">Form Lamaran Online</button><button type="button" data-case="jastip-manager">Jastip Manager</button></div></div></details></div>
+ <h3 class="sh">Teknologi yang dipakai</h3>
  <div class="stack"><div><h4>Bahasa Pemrograman</h4><ul class="tags"><li>JavaScript (ES6+)</li><li>TypeScript</li><li>Python</li><li>PHP</li><li>Java</li><li>SQL</li><li>HTML5 &amp; CSS3</li></ul></div><div><h4>Framework &amp; Runtime</h4><ul class="tags"><li>React</li><li>Node.js</li><li>Express.js</li><li>Laravel</li><li>Tailwind CSS</li><li>Bootstrap</li><li>Chart.js</li></ul></div><div><h4>Database &amp; Backend</h4><ul class="tags"><li>MySQL</li><li>PostgreSQL</li><li>Supabase</li><li>Firebase</li><li>Cloud Firestore</li><li>REST API</li><li>Authentication &amp; RBAC</li><li>Google Apps Script</li></ul></div><div><h4>Keahlian Teknis</h4><ul class="tags"><li>SEO (Search Engine Optimization)</li><li>UI/UX Design</li><li>Progressive Web App (PWA)</li><li>Data Visualization</li><li>Workflow Automation</li><li>API Integration</li></ul></div></div>
 </section>
 
