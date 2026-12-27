@@ -418,8 +418,8 @@ section{padding-top:112px}
 .js .hd.in .mk>span{transform:none}
 .js .hd p{opacity:0;transition:opacity .8s .25s}
 .js .hd.in p{opacity:1}
-.js .reveal{transform:translateY(18px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
-.js .about .big .w{opacity:.2;transition:opacity .35s}
+.js .reveal{transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.js .about .big .w{opacity:.2;transition:opacity .4s cubic-bezier(.2,.8,.2,1)}
 .js .about .big .w.lit{opacity:1}
 
 /* motion layer */
@@ -433,6 +433,12 @@ section{padding-top:112px}
  .fx .tile:hover,.fx .cert:hover{background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.75),rgba(255,255,255,0) 62%)}
 }
 @media(prefers-reduced-motion:reduce){#prog{display:none}.hero h1 span,.feature .visual{translate:none}}
+
+/* smoothness */
+.feature{will-change:transform;filter:none!important}
+.feature::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#050818;opacity:var(--b,0);pointer-events:none}
+header.solid,header.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(246,247,255,.94)}
+@media(max-width:899px){.pane,.stack,.acc-i,.tabs button{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}}
 </style>
 </head>
 <body>
@@ -537,14 +543,15 @@ dialogs.forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.clo
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!calm){
  document.documentElement.classList.add('js');
+ const jobs=[];let jq=false;const flush=()=>{jq=false;const ws=jobs.map(j=>j());ws.forEach(w=>w&&w())},kick=()=>{if(!jq){jq=true;requestAnimationFrame(flush)}},reg=j=>jobs.push(j);
+ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
  $$('.tile,.cert,.feature .visual').forEach(e=>e.classList.add('reveal'));
  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  $$('.reveal').forEach(e=>seen.observe(e));
  $$('.head').forEach(h=>{const t=h.querySelector('h2');if(!t)return;t.innerHTML='<span class="mk"><span>'+t.innerHTML+'</span></span>';h.classList.add('hd');seen.observe(h)});
  $$('.about .big').forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ')});
  const scrub=[...$$('.about .big')].map(p=>({p,w:[...p.children]}));
- const lit=()=>{const vh=innerHeight;scrub.forEach(({p,w})=>{const r=p.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.28)));const n=Math.round(k*w.length*1.08);w.forEach((s,i)=>s.classList.toggle('lit',i<n))})};
- let lq=false;addEventListener('scroll',()=>{if(!lq){lq=true;requestAnimationFrame(()=>{lq=false;lit()})}},{passive:true});addEventListener('resize',lit);lit();
+ const lit=()=>{const vh=innerHeight;const ns=scrub.map(({p,w})=>{const r=p.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.28)));return Math.round(k*w.length*1.08)});return()=>scrub.forEach(({w},j)=>{const n=ns[j];if(w._n===n)return;w._n=n;w.forEach((s,i)=>s.classList.toggle('lit',i<n))})};reg(lit);
 
  /* motion layer */
  const prog=document.getElementById('prog'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -553,13 +560,10 @@ if(!calm){
   addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tile,.cert');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
   const h1=document.querySelector('.hero h1'),hs=[...h1.children];let tx=0,gx=0,hq=false;
   addEventListener('pointermove',e=>{gx=(e.clientX/innerWidth-.5)*2;if(!hq){hq=true;requestAnimationFrame(function f(){tx+=(gx-tx)*.08;hs[0].style.setProperty('--tx',tx*14+'px');hs[1].style.setProperty('--tx',tx*-14+'px');if(Math.abs(gx-tx)>.002)requestAnimationFrame(f);else hq=false})}},{passive:true})}
- const feats=$$('.feature .visual');let mq2=false;
- const mv=()=>{mq2=false;const vh=innerHeight,max=document.documentElement.scrollHeight-vh;prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
-  feats.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;const k=((r.top+r.height/2)/vh-.5);v.style.setProperty('--py',Math.max(-1,Math.min(1,k))*-22+'px')})};
- addEventListener('scroll',()=>{if(!mq2){mq2=true;requestAnimationFrame(mv)}},{passive:true});addEventListener('resize',mv);mv();
- const cards=$$('.feature');let wait=false;
- const stack=()=>{wait=false;cards.forEach((c,i)=>{const n=cards[i+1];if(!n)return;const a=c.getBoundingClientRect(),d=n.getBoundingClientRect().top-a.top;const k=getComputedStyle(c).position==='sticky'?Math.min(1,Math.max(0,1-d/a.height)):0;c.style.setProperty('--s',1-k*.06);c.style.filter=k?`brightness(${1-k*.14})`:''})};
- addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(stack)}},{passive:true});
+ const feats=$$('.feature .visual'),fcards=feats.map(v=>v.closest('.feature'));
+ const mv=()=>{const vh=innerHeight,max=document.documentElement.scrollHeight-vh,pg=max>0?Math.min(1,scrollY/max):0;const ys=fcards.map(c=>{const r=c.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return null;const k=((r.top+r.height/2)/vh-.5);return Math.round(Math.max(-1,Math.min(1,k))*-220)/10});return()=>{prog.style.transform='scaleX('+pg.toFixed(4)+')';feats.forEach((v,i)=>{if(ys[i]!==null&&v._y!==ys[i]){v._y=ys[i];v.style.setProperty('--py',ys[i]+'px')}})}};reg(mv);
+ const cards=$$('.feature');let sticky=[];const chk=()=>{sticky=cards.map(c=>getComputedStyle(c).position==='sticky')};chk();addEventListener('resize',chk);
+ const stack=()=>{const out=cards.map((c,i)=>{const n=cards[i+1];if(!n||!sticky[i])return 0;const a=c.getBoundingClientRect(),d=n.getBoundingClientRect().top-a.top;return Math.round(Math.min(1,Math.max(0,1-d/a.height))*400)/400});return()=>cards.forEach((c,i)=>{if(c._k===out[i])return;c._k=out[i];c.style.setProperty('--s',1-out[i]*.06);c.style.setProperty('--b',out[i]*.16)})};reg(stack);kick();
 }
 const head=document.querySelector('header'),menu=document.getElementById('menu');
 const setMenu=on=>{head.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'Tutup':'Menu'};
@@ -607,13 +611,15 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
 gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
 const U=k=>gl.getUniformLocation(pr,k),ur=U('r'),um=U('m'),ut=U('t');
-let mx=.5,my=.5,x=.5,y=.5,last=0,clock=52;
+let mx=.5,my=.5,x=.5,y=.5,last=0,clock=52,sc=.5,slow=0,scr=false,st;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let gap=fine?15:31;
+addEventListener('scroll',()=>{scr=true;clearTimeout(st);st=setTimeout(()=>{scr=false},140)},{passive:true});
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=1-e.clientY/innerHeight},{passive:true});
-const draw=()=>{const w=Math.round(c.clientWidth*.5),h=Math.round(c.clientHeight*.5);if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
+const draw=()=>{const w=Math.round(c.clientWidth*sc),h=Math.round(c.clientHeight*sc);if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
  x+=(mx-x)*.05;y+=(my-y)*.05;gl.uniform2f(ur,w,h);gl.uniform2f(um,x,y);gl.uniform1f(ut,clock);gl.drawArrays(gl.TRIANGLES,0,3)};
 draw();addEventListener('resize',draw);
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const loop=now=>{requestAnimationFrame(loop);if(now-last<32)return;clock+=Math.min(.05,(now-last)/1000);last=now;draw()};
+const loop=now=>{requestAnimationFrame(loop);const dt=now-last;if(dt<gap)return;last=now;if(scr)return;if(dt>gap*1.7&&dt<250)slow++;else slow=Math.max(0,slow-1);if(slow>24){slow=0;if(gap<31)gap=31;else if(sc>.36)sc=.36}clock+=Math.min(.05,dt/1000);draw()};
 requestAnimationFrame(loop);
 })();
 const wl=[...$$('.wstep')],ws=[...$$('#wstage .scene')],work=document.querySelector('.work'),rm=matchMedia('(prefers-reduced-motion:reduce)');
